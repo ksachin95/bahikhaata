@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Business Finance Tracker - Premium Dashboard</title>
+  <meta name="description" content="A premium frontend-only finance management tool built for gym owners, receptionists, and administrators. Track membership revenues, daily checkouts, utility bills, and salaries.">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Chart.js CDN for graphics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       MAIN APP HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="main-header">
+    <div class="header-content">
+      <!-- Logo/Identity -->
+      <div class="logo-section">
+        <div class="logo-icon">
+          <!-- Dumbbell vector -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5h11a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"></path>
+            <path d="M18.5 9h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-2"></path>
+            <path d="M5.5 9h-2a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2"></path>
+            <path d="M12 2v20"></path>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Apex Arena</h1>
+          <p>Gym Finance Console</p>
+        </div>
+      </div>
+
+      <!-- Interactive Switchers -->
+      <div class="role-switcher-container">
+        <span class="role-switcher-label">Select Dashboard view:</span>
+        <div class="role-switcher">
+          <button class="role-btn active" data-role="Owner" id="role-btn-owner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+            Gym Owner
+          </button>
+          <button class="role-btn" data-role="Receptionist" id="role-btn-receptionist">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Receptionist
+          </button>
+          <button class="role-btn" data-role="Admin" id="role-btn-admin">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            Administrator
+          </button>
+        </div>
+
+        <!-- Light/Dark toggle helper -->
+        <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN APP WORKSPACE
+       ========================================================================== -->
+  <main class="app-container main-content">
+
+    <!-- ==========================================================================
+         VIEW 1: GYM OWNER DASHBOARD
+         ========================================================================== -->
+    <section id="owner-view" class="view-section active">
+      <div class="dashboard-grid">
+        <!-- Income Metric -->
+        <div class="metric-card income">
+          <div class="metric-header">
+            <span class="metric-title">Total Gross Income</span>
+            <div class="metric-icon-wrapper" style="background-color: var(--success-light); color: var(--success-color);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="owner-total-income">₹0.00</div>
+          <div class="metric-footer" id="income-trend">
+            <span class="trend-badge up">+0% vs last month</span>
+          </div>
+        </div>
+
+        <!-- Expense Metric -->
+        <div class="metric-card expense">
+          <div class="metric-header">
+            <span class="metric-title">Total Operating Costs</span>
+            <div class="metric-icon-wrapper" style="background-color: var(--danger-light); color: var(--danger-color);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="23" y1="18" x2="17" y2="12"></line><line x1="17" y1="18" x2="23" y2="12"></line><rect x="1" y="3" width="14" height="18" rx="2" ry="2"></rect><line x1="5" y1="8" x2="11" y2="8"></line><line x1="5" y1="12" x2="11" y2="12"></line><line x1="5" y1="16" x2="11" y2="16"></line></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="owner-total-expense">₹0.00</div>
+          <div class="metric-footer" id="expense-trend">
+            <span class="trend-badge down">-0% vs last month</span>
+          </div>
+        </div>
+
+        <!-- Net Profit Metric -->
+        <div class="metric-card net">
+          <div class="metric-header">
+            <span class="metric-title">Net Operating Profit</span>
+            <div class="metric-icon-wrapper" style="background-color: var(--primary-light); color: var(--primary-color);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="owner-net-profit">₹0.00</div>
+          <div class="metric-footer" id="net-trend">
+            <span class="trend-badge up">+0% vs last month</span>
+          </div>
+        </div>
+
+        <!-- Margin Metric -->
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">Profit Margin Ratio</span>
+            <div class="metric-icon-wrapper" style="background-color: var(--warning-light); color: var(--warning-color);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="owner-margin">0%</div>
+          <div class="metric-footer">
+            <span style="font-weight: 600; font-size: 11px; color: var(--text-light)">Ratio of net income to gross revenues</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts & Visual Section -->
+      <div class="visuals-grid">
+        <div class="visual-card">
+          <div class="card-title-section">
+            <h3>Revenue vs. Expenses (Month-over-Month)</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="incomeExpenseChart"></canvas>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="card-title-section">
+            <h3>Income by Gym Category</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         VIEW 2: RECEPTIONIST QUICK CHECKOUT WORKSTATION
+         ========================================================================== -->
+    <section id="receptionist-view" class="view-section">
+      <div class="receptionist-layout">
+        <!-- Quick Log Actions -->
+        <div class="quick-log-card">
+          <div class="card-title-section">
+            <h3>Front Desk Quick Cash-Box</h3>
+          </div>
+          
+          <div class="quick-grid">
+            <!-- Preset 1: Monthly Pass -->
+            <button class="quick-btn" onclick="UIController.logQuickTransaction('membership')">
+              <svg style="color: var(--primary-color)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span class="quick-btn-title">Monthly Membership</span>
+              <span class="quick-btn-amount">₹60.00</span>
+            </button>
+
+            <!-- Preset 2: Day Pass -->
+            <button class="quick-btn" onclick="UIController.logQuickTransaction('day_pass_cash')">
+              <svg style="color: var(--success-color)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span class="quick-btn-title">Day Pass (Cash)</span>
+              <span class="quick-btn-amount">₹15.00</span>
+            </button>
+
+            <!-- Preset 3: Personal Training -->
+            <button class="quick-btn" onclick="UIController.logQuickTransaction('pt_session')">
+              <svg style="color: var(--warning-color)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <span class="quick-btn-title">1h Personal Training</span>
+              <span class="quick-btn-amount">₹80.00</span>
+            </button>
+
+            <!-- Preset 4: Drink / Protein -->
+            <button class="quick-btn" onclick="UIController.logQuickTransaction('supplement')">
+              <svg style="color: #a855f7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11.03V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7.03a4 4 0 0 0 2 3.46v5.51A2 2 0 0 0 6 22h8a2 2 0 0 0 2-2v-5.51a4 4 0 0 0 2-3.46z"></path><line x1="6" y1="6" x2="12" y2="6"></line><line x1="6" y1="10" x2="12" y2="10"></line></svg>
+              <span class="quick-btn-title">Juice Bar Drink</span>
+              <span class="quick-btn-amount">₹5.00</span>
+            </button>
+          </div>
+
+          <div class="quick-action-bar">
+            <button class="btn btn-primary" id="btn-add-transaction-rec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Log Custom Transaction
+            </button>
+          </div>
+        </div>
+
+        <!-- Today's logs summary list -->
+        <div class="shift-log-card">
+          <div class="card-title-section">
+            <h3>Daily Operations Summary</h3>
+          </div>
+          
+          <div class="shift-summary-bar">
+            <div>Shift Income Today: <span id="receptionist-today-income" style="color: var(--success-color); font-weight:800;">₹0.00</span></div>
+            <div>Transactions Logged: <span id="receptionist-today-count" style="color: var(--primary-color); font-weight:800;">0</span></div>
+          </div>
+
+          <div class="table-responsive" style="box-shadow:none; border-radius:var(--border-radius-md); max-height: 290px; overflow-y: auto;">
+            <table class="ledger-table" style="font-size: 13px;">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                </tr>
+              </thead>
+              <tbody id="shift-log-tbody">
+                <!-- Dynamically written in JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         VIEW 3: ADMINISTRATOR CENTRAL LEDGER
+         ========================================================================== -->
+    <section id="admin-view" class="view-section">
+      <!-- Ledger Panel Controls -->
+      <div class="ledger-controls">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <h2 style="font-size:18px; font-weight:700;">Financial Transactions Ledger</h2>
+          
+          <button class="btn btn-primary" id="btn-add-transaction">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Transaction
+          </button>
+        </div>
+
+        <!-- Filters Row -->
+        <div class="search-filter-row">
+          <div class="search-input-wrapper">
+            <div class="search-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <input type="text" id="ledger-search" class="search-input" placeholder="Search by name, code, method or user...">
+          </div>
+
+          <!-- Type selection -->
+          <select id="filter-type" class="filter-select">
+            <option value="all">All Types</option>
+            <option value="income">Income Only</option>
+            <option value="expense">Expenses Only</option>
+          </select>
+
+          <!-- Category selection -->
+          <select id="filter-category" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="Membership">Membership</option>
+            <option value="Day Pass">Day Pass</option>
+            <option value="PT Session">PT Session</option>
+            <option value="Supplement">Supplement</option>
+            <option value="Rent">Rent</option>
+            <option value="Salaries">Salaries</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Equipment">Equipment</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <!-- Export CSV -->
+          <button class="btn-export" id="btn-export-csv">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download CSV Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Ledger Table -->
+      <div class="table-responsive">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th style="width: 120px;">Date</th>
+              <th>Description</th>
+              <th style="width: 100px;">Type</th>
+              <th style="width: 120px;">Category</th>
+              <th style="width: 130px;">Amount</th>
+              <th style="width: 180px;">Settlement</th>
+              <th style="width: 100px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody">
+            <!-- Rendered dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       MODAL SCREEN: ADD / EDIT DIALOG
+       ========================================================================== -->
+  <div class="modal-backdrop" id="transaction-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Gym Transaction</h3>
+        <button class="modal-close-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      
+      <form id="tx-form">
+        <div class="modal-body">
+          
+          <!-- Radio Select for Type -->
+          <div class="type-selector-group">
+            <label class="type-radio-label">
+              <input type="radio" name="tx-type" id="tx-type-income" value="income" checked>
+              <div class="type-radio-btn income-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                Income
+              </div>
+            </label>
+            <label class="type-radio-label">
+              <input type="radio" name="tx-type" id="tx-type-expense" value="expense">
+              <div class="type-radio-btn expense-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+                Expense
+              </div>
+            </label>
+          </div>
+
+          <!-- Input fields -->
+          <div class="form-grid">
+            
+            <!-- Date field -->
+            <div class="form-group">
+              <label for="tx-date">Transaction Date *</label>
+              <input type="date" id="tx-date" class="form-control" required>
+            </div>
+
+            <!-- Category selection dropdown -->
+            <div class="form-group">
+              <label for="tx-category">Category *</label>
+              <select id="tx-category" class="form-control" required>
+                <!-- Filled dynamically based on type selection -->
+              </select>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group full-width">
+              <label for="tx-description">Reference / Description *</label>
+              <input type="text" id="tx-description" class="form-control" placeholder="e.g. Monthly Membership - John Doe" required>
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+              <label for="tx-amount">Amount (₹ INR) *</label>
+              <input type="number" id="tx-amount" class="form-control" step="0.01" min="0.01" placeholder="0.00" required>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-group">
+              <label for="tx-method">Payment Method *</label>
+              <select id="tx-method" class="form-control" required>
+                <option value="Card">Credit/Debit Card</option>
+                <option value="Cash">Cash Ledger</option>
+                <option value="Bank Transfer">Bank Wire/Direct Transfer</option>
+              </select>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group full-width">
+              <label for="tx-notes">Additional Notes</label>
+              <textarea id="tx-notes" class="form-control" placeholder="Add extra transaction descriptions or client references..."></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Footer actions -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-modal">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MAIN FOOTER
+       ========================================================================== -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <p>&copy; 2026 Apex Arena Finance Console. Frontend Only.</p>
+      <p>
+        Need mock data resets? 
+        <button class="footer-reset-btn" id="btn-reset-demo">Restore Original Gym Demo Data</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
